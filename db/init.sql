@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS items (
+  id TEXT PRIMARY KEY,
+  value JSONB NOT NULL,
+  metadata JSONB,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

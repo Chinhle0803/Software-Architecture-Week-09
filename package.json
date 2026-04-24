@@ -1,0 +1,27 @@
+{
+  "name": "nodejs-cqrs-event-driven-boilerplate",
+  "version": "1.0.0",
+  "description": "Event-Driven + CQRS boilerplate with Node.js, Express, RabbitMQ, Redis, and PostgreSQL",
+  "main": "src/main-be.js",
+  "type": "commonjs",
+  "scripts": {
+    "start:main": "node src/main-be.js",
+    "start:write": "node src/write-service.js",
+    "start:read": "node src/read-service.js",
+    "start:all": "concurrently \"npm run start:main\" \"npm run start:write\" \"npm run start:read\"",
+    "check": "node --check src/main-be.js && node --check src/write-service.js && node --check src/read-service.js"
+  },
+  "dependencies": {
+    "amqplib": "^0.10.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "ioredis": "^5.4.1",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
